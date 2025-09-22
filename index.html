@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Panel de vuelos</title> 
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script> <!-- Tailwind CSS por cdn -->
+
+</head>
+<body class="bg-gradient-to-r from-cyan-900 to-cyan-700 min-h-screen">
+
+    <!-- Header -->
+    <header class=" text-white py-8 ">
+        <div class="container flex mx-auto px-4">
+            <img src="./img/logo-name.PNG" alt="Jay Jay Airlines logo" class="h-24  mx-4 bg-blue-200 rounded border-2 border-blue-300">
+            <div> 
+                <h1 class="text-4xl font-bold text-left">Busca tu vuelo</h1>
+                <p class="text-left text-blue-100 mt-2">Utilizá el filtro para encontrar tu vuelo o revisá la lista</p>
+            </div>
+
+        </div>
+    </header>
+    
+    <!-- Filtro de búsqueda -->
+    <div class="container mx-auto px-4 py-4">
+        <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+            <h3 class="text-lg font-semibold text-gray-800 mb-4">Filtrar </h3>
+            <form id="inputFiltroBusqueda" class="flex gap-4">
+                <div class="flex-1">
+                    <input 
+                        type="text" 
+                        id="codigoVuelo" 
+                        placeholder="LA000" 
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none"
+                        maxlength="10"
+                        required
+                        title="Ingrese un código de vuelo válido"
+                    >
+                </div>
+                <button 
+                    type="submit" 
+                    class="bg-cyan-600 hover:bg-cyan-700 text-white px-6 py-2 rounded-lg font-medium transition-colors duration-200"
+                >
+                    Buscar
+                </button>
+                <button 
+                    type="button" 
+                    id="mostrarTodosLosVuelos" 
+                    class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-2 rounded-lg font-medium transition-colors duration-200"
+                >
+                    Limpiar filtro
+                </button>
+            </form>
+        </div>
+    </div>
+    
+    <main class="container mx-auto px-4 py-8" id="departures">
+    <!-- Aquí se renderizan los vuelos una vez que se obtienen :D -->
+    </main>
+
+</body>
+
+<script src="departures.js"></script> <!-- Import del script  -->
+
+</html>
